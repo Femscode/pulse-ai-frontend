@@ -214,7 +214,7 @@ function App() {
               {authView === 'login' ? 'Terminal_Access' : 'Initialize_Identity'}
             </h2>
             <p className="text-slate-500 font-mono text-[10px] mt-2 uppercase tracking-widest">
-              Pulse AI Neural Reputation Interface
+              Pulse AI - Neural Reputation App
             </p>
           </div>
 
@@ -298,7 +298,7 @@ function App() {
               disabled={authLoading}
               className={cn("w-full py-4 uppercase text-xs font-mono tracking-[0.2em] mt-4", BTN_PRIMARY)}
             >
-              {authLoading ? 'Authorizing...' : authView === 'login' ? 'Sync_Terminal' : 'Establish_Node'}
+              {authLoading ? 'Authorizing...' : authView === 'login' ? 'Sign In' : 'Sign Up'}
             </button>
 
             <div className="relative py-4">
@@ -322,7 +322,7 @@ function App() {
               onClick={() => setAuthView(authView === 'login' ? 'register' : 'login')}
               className="text-[10px] font-mono text-slate-500 hover:text-pulse-400 transition-colors uppercase tracking-widest"
             >
-              {authView === 'login' ? "New Operator? Create_Profile" : "Existing Operator? Login_Terminal"}
+              {authView === 'login' ? "New User? Create_Profile" : "Existing User? Login_Terminal"}
             </button>
           </div>
         </div>
@@ -480,7 +480,7 @@ function App() {
                     disabled={isXAnalyzing}
                     className={cn("w-full md:w-auto flex items-center justify-center gap-2 px-8 py-3 uppercase text-xs font-mono tracking-widest", BTN_PRIMARY)}
                   >
-                    {isXAnalyzing ? "Scanning..." : "Sync Node"} <Zap size={14} />
+                    {isXAnalyzing ? "Scanning..." : "Analyse"} <Zap size={14} />
                   </button>
                 </div>
               </div>
@@ -564,7 +564,7 @@ function App() {
                     <h3 className="text-lg font-bold uppercase tracking-tight">Recent_Neural_Hits</h3>
                   </div>
                   <button className="text-xs text-pulse-500 font-mono uppercase hover:text-pulse-400 flex items-center gap-1 transition-colors">
-                    View_All_Nodes <ChevronRight size={14} />
+                    View_All <ChevronRight size={14} />
                   </button>
                 </div>
                 <div className="overflow-x-auto">
@@ -734,7 +734,7 @@ function App() {
             <div className="space-y-10 animate-in fade-in slide-in-from-bottom-4 duration-700">
               <div className="max-w-2xl mx-auto text-center space-y-4">
                 <div className="inline-block px-3 py-1 bg-pulse-500/10 border border-pulse-500/20 rounded-full text-[10px] font-mono text-pulse-400 uppercase tracking-[0.2em]">Deep_Scanning_Engine</div>
-                <h2 className="text-5xl font-bold tracking-tighter text-white uppercase">Intelligence_Center</h2>
+                <h2 className="text-5xl font-bold tracking-tighter text-white uppercase">Intelligence Center</h2>
                 <p className="text-slate-500 font-mono text-sm uppercase tracking-tight">
                   Global data ingestion and real-time reputation analysis.
                 </p>
