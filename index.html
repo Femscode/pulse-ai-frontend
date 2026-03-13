@@ -1,0 +1,94 @@
+<!doctype html>
+<html lang="en" class="dark">
+  <head>
+    <meta charset="UTF-8" />
+    <link rel="icon" type="image/svg+xml" href="/vite.svg" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Pulse | AI Reputation Platform</title>
+    
+    <!-- Tech Fonts: Space Grotesk and JetBrains Mono -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:ital,wght@0,100..800;1,100..800&family=Space+Grotesk:wght@300..700&display=swap" rel="stylesheet">
+
+    <!-- Tailwind Play CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+      tailwind.config = {
+        darkMode: 'class',
+        theme: {
+          extend: {
+            fontFamily: {
+              sans: ['Space Grotesk', 'sans-serif'],
+              mono: ['JetBrains Mono', 'monospace'],
+            },
+            colors: {
+              pulse: {
+                50: '#f0f9ff',
+                100: '#e0f2fe',
+                200: '#bae6fd',
+                300: '#7dd3fc',
+                400: '#38bdf8',
+                500: '#0ea5e9',
+                600: '#0284c7',
+                700: '#0369a1',
+                800: '#075985',
+                900: '#0c4a6e',
+                glow: '#0ea5e9',
+              },
+              dark: {
+                950: '#020617',
+                900: '#0f172a',
+                800: '#1e293b',
+                700: '#334155',
+              }
+            },
+            boxShadow: {
+              'glow': '0 0 15px -3px rgba(14, 165, 233, 0.4)',
+              'glow-lg': '0 0 25px -5px rgba(14, 165, 233, 0.5)',
+            },
+            backgroundImage: {
+              'gradient-radial': 'radial-gradient(var(--tw-gradient-stops))',
+            }
+          }
+        }
+      }
+    </script>
+    <style>
+      /* Techy scrollbar - using standard CSS with hex codes for dark theme */
+      ::-webkit-scrollbar {
+        width: 6px;
+      }
+      ::-webkit-scrollbar-track {
+        background: #020617; /* dark-950 */
+      }
+      ::-webkit-scrollbar-thumb {
+        background: #334155; /* dark-700 */
+        border-radius: 9999px;
+      }
+      ::-webkit-scrollbar-thumb:hover {
+        background: #475569; /* dark-600 approx */
+      }
+
+      /* Base heading styles without @apply to avoid PostCSS processing errors */
+      h1, h2, h3, h4, h5, h6 {
+        font-weight: 700;
+        letter-spacing: -0.025em;
+        color: white;
+      }
+      
+      body {
+        margin: 0;
+        overflow-x: hidden;
+        min-height: 100vh;
+        background-color: #020617; /* bg-dark-950 */
+        color: #e2e8f0; /* text-slate-200 */
+        font-family: 'Space Grotesk', sans-serif;
+      }
+    </style>
+  </head>
+  <body class="selection:bg-[#0ea5e9]/30 selection:text-white">
+    <div id="root"></div>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
+</html>
