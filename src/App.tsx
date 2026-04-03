@@ -1,14 +1,14 @@
 import React, { useState, useEffect } from 'react'
-import { 
-  LayoutDashboard, 
-  Search, 
-  MessageSquare, 
-  Settings, 
-  TrendingUp, 
-  TrendingDown, 
-  AlertCircle, 
-  ShieldCheck, 
-  Bell, 
+import {
+  LayoutDashboard,
+  Search,
+  MessageSquare,
+  Settings,
+  TrendingUp,
+  TrendingDown,
+  AlertCircle,
+  ShieldCheck,
+  Bell,
   ChevronRight,
   User,
   ExternalLink,
@@ -37,10 +37,10 @@ function App() {
   const [isAuthenticated, setIsAuthenticated] = useState(!!localStorage.getItem('pulse_token'))
   const [operatorName, setOperatorName] = useState(localStorage.getItem('pulse_user_name') || 'OPERATOR_DOE')
   const [authView, setAuthView] = useState<'login' | 'register'>('login')
-  
-  const [reputationData, setReputationData] = useState({ 
-    score: 0, 
-    trend: 'Awaiting Sync', 
+
+  const [reputationData, setReputationData] = useState({
+    score: 0,
+    trend: 'Awaiting Sync',
     risk_level: 'N/A',
     activity: 0,
     activity_trend: '0%',
@@ -52,7 +52,7 @@ function App() {
   const [isXAnalyzing, setIsXAnalyzing] = useState(false)
   const [selectedHit, setSelectedHit] = useState<any | null>(null)
 
-  const [chatMessages, setChatMessages] = useState<{role: string, content: string}[]>([
+  const [chatMessages, setChatMessages] = useState<{ role: string, content: string }[]>([
     { role: 'assistant', content: "SYSTEM INITIALIZED. I'm your AI Reputation Advisor. Scanning digital footprint... all sectors stable. How can I assist with your brand intelligence today?" }
   ])
   const [chatInput, setChatInput] = useState('')
@@ -155,9 +155,9 @@ function App() {
     setIsAuthenticated(false);
     setOperatorName('OPERATOR_DOE');
     // Reset any other sensitive state if necessary
-    setReputationData({ 
-      score: 0, 
-      trend: 'Awaiting Sync', 
+    setReputationData({
+      score: 0,
+      trend: 'Awaiting Sync',
       risk_level: 'N/A',
       activity: 0,
       activity_trend: '0%',
@@ -191,7 +191,7 @@ function App() {
         })
         const data = await response.json()
         if (!response.ok) throw new Error(data.detail || 'Authentication failed')
-        
+
         localStorage.setItem('pulse_token', data.access_token)
         localStorage.setItem('pulse_user_name', data.full_name)
         setOperatorName(data.full_name)
@@ -230,12 +230,12 @@ function App() {
               {authView === 'register' && (
                 <div className="relative group animate-in slide-in-from-top-2">
                   <User className="absolute left-4 top-1/2 -translate-y-1/2 text-slate-500 group-focus-within:text-pulse-500 transition-colors" size={18} />
-                  <input 
-                    type="text" 
+                  <input
+                    type="text"
                     required
                     placeholder="FULL_NAME"
                     value={formData.full_name}
-                    onChange={(e) => setFormData({...formData, full_name: e.target.value})}
+                    onChange={(e) => setFormData({ ...formData, full_name: e.target.value })}
                     className="w-full bg-dark-950/50 border border-white/10 rounded-xl py-4 pl-12 pr-4 text-sm font-mono text-white focus:outline-none focus:ring-2 focus:ring-pulse-500/50 transition-all"
                   />
                 </div>
@@ -243,12 +243,12 @@ function App() {
 
               <div className="relative group">
                 <Globe className="absolute left-4 top-1/2 -translate-y-1/2 text-slate-500 group-focus-within:text-pulse-500 transition-colors" size={18} />
-                <input 
-                  type="email" 
+                <input
+                  type="email"
                   required
                   placeholder="EMAIL_ADDRESS"
                   value={formData.email}
-                  onChange={(e) => setFormData({...formData, email: e.target.value})}
+                  onChange={(e) => setFormData({ ...formData, email: e.target.value })}
                   className="w-full bg-dark-950/50 border border-white/10 rounded-xl py-4 pl-12 pr-4 text-sm font-mono text-white focus:outline-none focus:ring-2 focus:ring-pulse-500/50 transition-all"
                 />
               </div>
@@ -256,11 +256,11 @@ function App() {
               {authView === 'register' && (
                 <div className="relative group animate-in slide-in-from-top-2">
                   <Activity className="absolute left-4 top-1/2 -translate-y-1/2 text-slate-500 group-focus-within:text-pulse-500 transition-colors" size={18} />
-                  <input 
-                    type="tel" 
+                  <input
+                    type="tel"
                     placeholder="PHONE_NODE (OPTIONAL)"
                     value={formData.phone}
-                    onChange={(e) => setFormData({...formData, phone: e.target.value})}
+                    onChange={(e) => setFormData({ ...formData, phone: e.target.value })}
                     className="w-full bg-dark-950/50 border border-white/10 rounded-xl py-4 pl-12 pr-4 text-sm font-mono text-white focus:outline-none focus:ring-2 focus:ring-pulse-500/50 transition-all"
                   />
                 </div>
@@ -268,12 +268,12 @@ function App() {
 
               <div className="relative group">
                 <ShieldCheck className="absolute left-4 top-1/2 -translate-y-1/2 text-slate-500 group-focus-within:text-pulse-500 transition-colors" size={18} />
-                <input 
-                  type="password" 
+                <input
+                  type="password"
                   required
                   placeholder="SECURITY_KEY"
                   value={formData.password}
-                  onChange={(e) => setFormData({...formData, password: e.target.value})}
+                  onChange={(e) => setFormData({ ...formData, password: e.target.value })}
                   className="w-full bg-dark-950/50 border border-white/10 rounded-xl py-4 pl-12 pr-4 text-sm font-mono text-white focus:outline-none focus:ring-2 focus:ring-pulse-500/50 transition-all"
                 />
               </div>
@@ -281,19 +281,19 @@ function App() {
               {authView === 'register' && (
                 <div className="relative group animate-in slide-in-from-top-2">
                   <ShieldCheck className="absolute left-4 top-1/2 -translate-y-1/2 text-slate-500 group-focus-within:text-pulse-500 transition-colors" size={18} />
-                  <input 
-                    type="password" 
+                  <input
+                    type="password"
                     required
                     placeholder="CONFIRM_SECURITY_KEY"
                     value={formData.confirm_password}
-                    onChange={(e) => setFormData({...formData, confirm_password: e.target.value})}
+                    onChange={(e) => setFormData({ ...formData, confirm_password: e.target.value })}
                     className="w-full bg-dark-950/50 border border-white/10 rounded-xl py-4 pl-12 pr-4 text-sm font-mono text-white focus:outline-none focus:ring-2 focus:ring-pulse-500/50 transition-all"
                   />
                 </div>
               )}
             </div>
 
-            <button 
+            <button
               type="submit"
               disabled={authLoading}
               className={cn("w-full py-4 uppercase text-xs font-mono tracking-[0.2em] mt-4", BTN_PRIMARY)}
@@ -308,7 +308,7 @@ function App() {
               </div>
             </div>
 
-            <button 
+            <button
               type="button"
               className="w-full flex items-center justify-center gap-3 py-4 bg-white/5 border border-white/10 rounded-xl text-xs font-mono text-white hover:bg-white/10 transition-all uppercase tracking-widest group"
             >
@@ -318,7 +318,7 @@ function App() {
           </form>
 
           <div className="mt-10 text-center">
-            <button 
+            <button
               onClick={() => setAuthView(authView === 'login' ? 'register' : 'login')}
               className="text-[10px] font-mono text-slate-500 hover:text-pulse-400 transition-colors uppercase tracking-widest"
             >
@@ -351,7 +351,7 @@ function App() {
 
       {/* Mobile Sidebar Overlay */}
       {isSidebarOpen && (
-        <div 
+        <div
           className="fixed inset-0 bg-dark-950/80 backdrop-blur-sm z-40 lg:hidden"
           onClick={() => setIsSidebarOpen(false)}
         ></div>
@@ -370,14 +370,14 @@ function App() {
             </div>
             <span className="text-2xl font-bold tracking-tighter text-white uppercase">Pulse<span className="text-pulse-500">.</span>AI</span>
           </div>
-          <button 
+          <button
             className="lg:hidden text-slate-400 hover:text-white"
             onClick={() => setIsSidebarOpen(false)}
           >
             <CloseIcon size={24} />
           </button>
         </div>
-        
+
         <nav className="flex-1 px-4 space-y-2 mt-4">
           {[
             { id: 'dashboard', label: 'Dashboard', icon: LayoutDashboard },
@@ -394,8 +394,8 @@ function App() {
               }}
               className={cn(
                 "w-full flex items-center gap-4 px-4 py-3 rounded-xl transition-all duration-300 group relative overflow-hidden",
-                activeTab === item.id 
-                  ? "bg-pulse-500/10 text-pulse-400" 
+                activeTab === item.id
+                  ? "bg-pulse-500/10 text-pulse-400"
                   : "text-slate-500 hover:text-slate-200 hover:bg-white/5"
               )}
             >
@@ -419,7 +419,7 @@ function App() {
                 <p className="text-[10px] text-pulse-500/70 font-mono tracking-widest uppercase">PRO_LICENSE_ACTIVE</p>
               </div>
             </div>
-            <button 
+            <button
               onClick={handleLogout}
               className="w-full py-2 bg-dark-800 hover:bg-dark-700 rounded-lg text-xs font-mono transition-colors border border-white/5 uppercase"
             >
@@ -433,7 +433,7 @@ function App() {
       <main className="flex-1 overflow-y-auto z-10 relative">
         <header className={cn("h-20 border-b border-white/5 px-4 md:px-10 flex items-center justify-between sticky top-0 z-30", GLASS_PANEL)}>
           <div className="flex items-center gap-4">
-            <button 
+            <button
               className="lg:hidden text-slate-400 hover:text-white p-2"
               onClick={() => setIsSidebarOpen(true)}
             >
@@ -441,7 +441,7 @@ function App() {
             </button>
             <div className="hidden sm:flex items-center gap-2 px-3 py-1 bg-green-500/10 border border-green-500/20 rounded-full">
               <span className="w-1.5 h-1.5 bg-green-500 rounded-full animate-pulse"></span>
-              <span className="text-[10px] font-mono text-green-500 uppercase tracking-widest">System_Online</span>
+              <span className="text-[10px] font-mono text-green-500 uppercase tracking-widest">Currently_Online</span>
             </div>
             <h1 className="text-lg md:text-xl font-bold tracking-tight uppercase truncate">
               {activeTab.replace('_', ' ')} <span className="hidden md:inline text-slate-600 font-mono font-normal text-xs ml-2">v2.0.4-stable</span>
@@ -466,8 +466,8 @@ function App() {
                 <div className="flex flex-col md:flex-row gap-4 items-center">
                   <div className="flex-1 w-full relative group">
                     <Twitter className="absolute left-4 top-1/2 -translate-y-1/2 text-pulse-500" size={20} />
-                    <input 
-                      type="text" 
+                    <input
+                      type="text"
                       value={xHandle}
                       onChange={(e) => setXHandle(e.target.value)}
                       onKeyDown={(e) => e.key === 'Enter' && handleXAnalysis()}
@@ -475,7 +475,7 @@ function App() {
                       className="w-full bg-dark-950/50 border border-white/10 rounded-xl py-3 pl-12 pr-4 text-sm font-mono text-white placeholder:text-dark-700 focus:outline-none focus:ring-2 focus:ring-pulse-500/50 focus:border-pulse-500 transition-all"
                     />
                   </div>
-                  <button 
+                  <button
                     onClick={handleXAnalysis}
                     disabled={isXAnalyzing}
                     className={cn("w-full md:w-auto flex items-center justify-center gap-2 px-8 py-3 uppercase text-xs font-mono tracking-widest", BTN_PRIMARY)}
@@ -519,11 +519,11 @@ function App() {
                     </span>
                     <span className={cn(
                       "font-mono text-sm flex items-center",
-                      reputationData.activity_trend.startsWith('+') ? "text-green-500" : 
-                      reputationData.activity_trend.startsWith('-') ? "text-red-500" : "text-slate-500"
+                      reputationData.activity_trend.startsWith('+') ? "text-green-500" :
+                        reputationData.activity_trend.startsWith('-') ? "text-red-500" : "text-slate-500"
                     )}>
-                      {reputationData.activity_trend.startsWith('+') ? <TrendingUp size={14} className="mr-1" /> : 
-                       reputationData.activity_trend.startsWith('-') ? <TrendingDown size={14} className="mr-1" /> : null}
+                      {reputationData.activity_trend.startsWith('+') ? <TrendingUp size={14} className="mr-1" /> :
+                        reputationData.activity_trend.startsWith('-') ? <TrendingDown size={14} className="mr-1" /> : null}
                       {reputationData.activity_trend}
                     </span>
                   </div>
@@ -580,7 +580,7 @@ function App() {
                     </thead>
                     <tbody className="divide-y divide-white/5">
                       {loading ? (
-                        [1,2,3,4,5].map(i => (
+                        [1, 2, 3, 4, 5].map(i => (
                           <tr key={i} className="animate-pulse">
                             <td colSpan={5} className="px-8 py-6 h-16 bg-white/5"></td>
                           </tr>
@@ -593,8 +593,8 @@ function App() {
                         </tr>
                       ) : (
                         mentions.map((mention) => (
-                          <tr 
-                            key={mention.id} 
+                          <tr
+                            key={mention.id}
                             onClick={() => setSelectedHit(mention)}
                             className="hover:bg-white/5 transition-colors group cursor-pointer"
                           >
@@ -607,9 +607,9 @@ function App() {
                               <div className="flex flex-col gap-1">
                                 <p className="text-sm text-slate-300 truncate group-hover:text-white transition-colors">{mention.content}</p>
                                 {mention.url && (
-                                  <a 
-                                    href={mention.url} 
-                                    target="_blank" 
+                                  <a
+                                    href={mention.url}
+                                    target="_blank"
                                     rel="noopener noreferrer"
                                     onClick={(e) => e.stopPropagation()}
                                     className="text-[10px] text-pulse-500 hover:text-pulse-400 flex items-center gap-1 font-mono uppercase tracking-tighter"
@@ -630,8 +630,8 @@ function App() {
                             <td className="px-8 py-6">
                               <div className="flex items-center gap-2">
                                 <div className="flex-1 w-12 h-1 bg-dark-800 rounded-full overflow-hidden">
-                                  <div 
-                                    className={cn("h-full", mention.risk_score < 20 ? "bg-green-500" : "bg-red-500")} 
+                                  <div
+                                    className={cn("h-full", mention.risk_score < 20 ? "bg-green-500" : "bg-red-500")}
                                     style={{ width: `${mention.risk_score}%` }}
                                   ></div>
                                 </div>
@@ -654,7 +654,7 @@ function App() {
           {/* Neural Hit Detail Modal */}
           {selectedHit && (
             <div className="fixed inset-0 z-[100] flex items-center justify-center p-4">
-              <div 
+              <div
                 className="absolute inset-0 bg-dark-950/80 backdrop-blur-md"
                 onClick={() => setSelectedHit(null)}
               ></div>
@@ -669,7 +669,7 @@ function App() {
                       <p className="text-[10px] text-pulse-500 font-mono uppercase tracking-[0.2em]">{selectedHit.id}</p>
                     </div>
                   </div>
-                  <button 
+                  <button
                     onClick={() => setSelectedHit(null)}
                     className="p-2 hover:bg-white/5 rounded-xl text-slate-500 hover:text-white transition-colors"
                   >
@@ -692,8 +692,8 @@ function App() {
                       <p className="text-[10px] text-slate-500 font-mono uppercase mb-1">Threat_Level</p>
                       <div className="flex items-center gap-2">
                         <div className="flex-1 h-1.5 bg-dark-800 rounded-full overflow-hidden">
-                          <div 
-                            className={cn("h-full", selectedHit.risk_score < 20 ? "bg-green-500" : "bg-red-500")} 
+                          <div
+                            className={cn("h-full", selectedHit.risk_score < 20 ? "bg-green-500" : "bg-red-500")}
                             style={{ width: `${selectedHit.risk_score}%` }}
                           ></div>
                         </div>
@@ -715,9 +715,9 @@ function App() {
                       Source: {selectedHit.source}
                     </div>
                     {selectedHit.url && (
-                      <a 
-                        href={selectedHit.url} 
-                        target="_blank" 
+                      <a
+                        href={selectedHit.url}
+                        target="_blank"
                         rel="noopener noreferrer"
                         className={cn("flex items-center gap-2 text-[10px] font-mono uppercase px-6 py-2", BTN_PRIMARY)}
                       >
@@ -743,15 +743,15 @@ function App() {
               <div className="max-w-3xl mx-auto">
                 <div className={cn("relative group rounded-2xl overflow-hidden p-1", GLASS_PANEL)}>
                   <Search className="absolute left-6 top-1/2 -translate-y-1/2 text-slate-500 group-focus-within:text-pulse-500 transition-colors" size={24} />
-                  <input 
-                    type="text" 
+                  <input
+                    type="text"
                     value={searchQuery}
                     onChange={(e) => setSearchQuery(e.target.value)}
                     onKeyDown={(e) => e.key === 'Enter' && handleAnalyze()}
                     placeholder="IDENTIFY_TARGET_OR_TOPIC..."
                     className="w-full bg-transparent border-none py-6 pl-16 pr-32 focus:ring-0 text-xl font-mono text-white placeholder:text-dark-700 tracking-tighter"
                   />
-                  <button 
+                  <button
                     onClick={handleAnalyze}
                     disabled={isAnalyzing}
                     className={cn("absolute right-3 top-1/2 -translate-y-1/2 uppercase text-xs tracking-[0.2em] py-3", BTN_PRIMARY)}
@@ -813,7 +813,7 @@ function App() {
                   <svg width="100%" height="100%" xmlns="http://www.w3.org/2000/svg">
                     <defs>
                       <pattern id="grid" width="30" height="30" patternUnits="userSpaceOnUse">
-                        <path d="M 30 0 L 0 0 0 30" fill="none" stroke="#0ea5e9" strokeWidth="0.5"/>
+                        <path d="M 30 0 L 0 0 0 30" fill="none" stroke="#0ea5e9" strokeWidth="0.5" />
                       </pattern>
                     </defs>
                     <rect width="100%" height="100%" fill="url(#grid)" />
@@ -839,31 +839,31 @@ function App() {
                   </div>
                 </div>
                 <div className="flex items-center gap-3">
-                   <div className="text-right mr-4">
-                     <p className="text-[8px] text-slate-500 font-mono uppercase tracking-widest">Processing_Core</p>
-                     <p className="text-[10px] text-white font-mono uppercase tracking-tight font-bold">GPT-4_NEURAL_MESH</p>
-                   </div>
-                   <button className="p-2 bg-white/5 hover:bg-white/10 rounded-lg text-slate-400 transition-colors">
-                     <Settings size={16} />
-                   </button>
+                  <div className="text-right mr-4">
+                    <p className="text-[8px] text-slate-500 font-mono uppercase tracking-widest">Processing_Core</p>
+                    <p className="text-[10px] text-white font-mono uppercase tracking-tight font-bold">GPT-4_NEURAL_MESH</p>
+                  </div>
+                  <button className="p-2 bg-white/5 hover:bg-white/10 rounded-lg text-slate-400 transition-colors">
+                    <Settings size={16} />
+                  </button>
                 </div>
               </div>
-              
+
               <div className="flex-1 p-8 overflow-y-auto space-y-8 scroll-smooth custom-scrollbar bg-dark-950/20">
                 {chatMessages.map((msg, idx) => (
                   <div key={idx} className={cn("flex gap-5", msg.role === 'user' && "flex-row-reverse")}>
                     <div className={cn(
                       "w-10 h-10 rounded-xl flex items-center justify-center flex-shrink-0 border transition-all duration-300",
-                      msg.role === 'assistant' 
-                        ? "bg-pulse-500/10 text-pulse-400 border-pulse-500/30 shadow-glow" 
+                      msg.role === 'assistant'
+                        ? "bg-pulse-500/10 text-pulse-400 border-pulse-500/30 shadow-glow"
                         : "bg-dark-800 text-slate-400 border-white/5"
                     )}>
                       {msg.role === 'assistant' ? <Cpu size={20} /> : <User size={20} />}
                     </div>
                     <div className={cn(
                       "p-5 rounded-2xl max-w-[80%] relative group",
-                      msg.role === 'assistant' 
-                        ? "bg-white/5 border border-white/5 rounded-tl-none" 
+                      msg.role === 'assistant'
+                        ? "bg-white/5 border border-white/5 rounded-tl-none"
                         : "bg-pulse-600 text-white rounded-tr-none shadow-glow"
                     )}>
                       <p className={cn(
@@ -895,18 +895,18 @@ function App() {
               </div>
 
               <div className="p-6 border-t border-white/5 bg-white/5">
-                <form 
+                <form
                   onSubmit={(e) => { e.preventDefault(); handleSendMessage(); }}
                   className="flex gap-4 relative"
                 >
-                  <input 
-                    type="text" 
+                  <input
+                    type="text"
                     value={chatInput}
                     onChange={(e) => setChatInput(e.target.value)}
-                    placeholder="TRANSMIT_COMMAND_OR_QUERY..." 
+                    placeholder="TRANSMIT_COMMAND_OR_QUERY..."
                     className="flex-1 bg-dark-900/50 border border-white/10 rounded-xl px-6 py-4 text-sm font-mono text-white placeholder:text-dark-700 focus:outline-none focus:ring-2 focus:ring-pulse-500/50 focus:border-pulse-500 transition-all"
                   />
-                  <button 
+                  <button
                     type="submit"
                     disabled={isTyping}
                     className={cn("flex items-center gap-2 px-8 uppercase text-[10px] font-mono tracking-widest", BTN_PRIMARY)}
